@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+
+:root {
+  --sand: #f6f1ea;
+  --paper: #fffdf9;
+  --ink: #2b3631;
+  --ink-soft: #5d6b64;
+  --sage: #6f927d;
+  --sage-deep: #4d6f5b;
+  --mist: #e4ece6;
+  --clay: #c4876a;
+  --clay-soft: #f3e2d8;
+  --line: #e3dbd0;
+}
+
+@theme inline {
+  --color-sand: var(--sand);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-mist: var(--mist);
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --color-line: var(--line);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+}
+
+html {
+  background: var(--sand);
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #e9f0ea 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, #f4e6dc 0%, transparent 55%),
+    var(--sand);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--mist);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--sage-deep);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.5s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
