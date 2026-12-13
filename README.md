@@ -5,7 +5,7 @@
 Compagnon de bien-être fondé sur l'IA (Next.js 16, AI SDK 7, Vercel AI Gateway).
 Halte est une IA, pas un·e psychologue : elle écoute, propose des exercices et oriente vers une aide humaine.
 
-- /parler : chat en streaming (Claude Sonnet 5.5 via AI Gateway), conversation gardée dans l'onglet uniquement
+- /parler : chat en streaming (modèle Claude via Vercel AI Gateway, réglable avec HALTE_MODEL), conversation gardée dans l'onglet uniquement
 - /respirer : cohérence cardiaque, 4-7-8, respiration carrée, ancrage 5-4-3-2-1
 - /humeur : journal d'humeur en local
 - /urgence : numéros d'aide
