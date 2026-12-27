@@ -20,7 +20,7 @@ export function Nav() {
             key={l.href}
             href={l.href}
             aria-current={active ? "page" : undefined}
-            className={`px-2.5 sm:px-3 py-1.5 rounded-full transition-colors ${
+            className={`px-1.5 min-[375px]:px-2.5 sm:px-3 py-1.5 rounded-full transition-colors ${
               active ? "bg-ink text-paper" : "text-ink-soft hover:text-ink hover:bg-mist"
             }`}
           >
@@ -31,7 +31,7 @@ export function Nav() {
       <Link
         href="/urgence"
         aria-current={pathname === "/urgence" ? "page" : undefined}
-        className="ml-0.5 sm:ml-1 px-2.5 sm:px-3 py-1.5 rounded-full border border-clay/50 text-clay hover:bg-clay-soft transition-colors"
+        className="ml-0.5 sm:ml-1 px-1.5 min-[375px]:px-2.5 sm:px-3 py-1.5 rounded-full border border-clay/50 text-clay hover:bg-clay-soft transition-colors"
       >
         Urgence
       </Link>

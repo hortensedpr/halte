@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { ConsentGate } from "@/components/consent-gate";
@@ -8,6 +9,9 @@ export const metadata: Metadata = {
   title: "Halte — un endroit où souffler",
   description:
     "Compagnon de bien-être fondé sur l'IA : un espace d'écoute, des exercices de respiration et un journal d'humeur. Ne remplace pas un professionnel de santé.",
+  manifest: "/manifest.webmanifest",
+  icons: { apple: "/icon-180.png" },
+  appleWebApp: { capable: true, title: "Halte", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -17,6 +21,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className="h-full antialiased">
+      <head>
+        <link rel="stylesheet" href="/guide.css" />
+      </head>
       <body className="min-h-full flex flex-col">
         <a
           href="#contenu"
@@ -25,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Aller au contenu
         </a>
         <header className="sticky top-0 z-30 backdrop-blur-md bg-sand/75 border-b border-line/70">
-          <div className="mx-auto max-w-5xl px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+          <div className="mx-auto max-w-5xl px-4 sm:px-5 h-16 flex items-center justify-between gap-1 sm:gap-3">
             <Link href="/" className="flex items-center gap-2.5 shrink-0">
               <span aria-hidden className="inline-block size-7 rounded-full bg-sage/80 ring-4 ring-mist" />
               <span className="font-serif text-xl tracking-tight hidden min-[420px]:inline">Halte</span>
@@ -50,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
 
         <ConsentGate />
+        <Script src="/guide.js" strategy="afterInteractive" />
       </body>
     </html>
   );

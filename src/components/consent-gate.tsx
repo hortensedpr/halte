@@ -21,7 +21,7 @@ export function ConsentGate() {
       aria-labelledby="consent-title"
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-ink/30 backdrop-blur-sm"
     >
-      <div className="rise w-full max-w-lg rounded-3xl bg-paper p-7 shadow-xl border border-line">
+      <div className="rise max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-lg rounded-3xl bg-paper p-7 shadow-xl border border-line">
         <h2 id="consent-title" className="font-serif text-2xl mb-3">
           Avant de commencer
         </h2>
@@ -47,6 +47,9 @@ export function ConsentGate() {
           className="mt-6 w-full rounded-full bg-sage-deep text-paper py-3 font-medium hover:bg-ink transition-colors"
         >
           J&apos;ai compris, continuer
+        </button>
+        <button type="button" data-guide="" className="mt-3 w-full py-2 text-sm font-medium text-ink underline underline-offset-4">
+          À quoi ça sert, comment l&apos;installer
         </button>
       </div>
     </div>
