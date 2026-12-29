@@ -90,10 +90,10 @@ export default function ParlerPage() {
         </div>
         {messages.length > 0 && (
           <div className="flex gap-2">
-            <button onClick={() => setEnding(true)} className="text-sm px-3.5 py-1.5 rounded-full border border-line hover:bg-mist">
+            <button onClick={() => setEnding(true)} className="text-base px-4 min-h-11 rounded-full border border-line hover:bg-mist">
               Terminer
             </button>
-            <button onClick={clearAll} className="text-sm px-3.5 py-1.5 rounded-full text-ink-soft hover:bg-mist" title="Efface la conversation de cet onglet">
+            <button onClick={clearAll} className="text-base px-4 min-h-11 rounded-full text-ink-soft hover:bg-mist" title="Efface la conversation de cet onglet">
               Effacer
             </button>
           </div>
@@ -101,7 +101,7 @@ export default function ParlerPage() {
       </div>
 
       {crisis && (
-        <div role="alert" className="rise sticky top-[4.5rem] z-20 mb-4 rounded-2xl bg-clay-soft border border-clay/40 p-4 text-[15px] shadow-sm">
+        <div role="alert" className="rise sticky top-3 z-20 mb-4 rounded-2xl bg-clay-soft border border-clay/40 p-4 text-[15px] shadow-sm">
           <p className="font-medium">Vous n&apos;êtes pas seul·e. Une personne peut vous écouter maintenant.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <a href="tel:3114" className="rounded-full bg-clay text-paper px-4 py-2 font-medium">Appeler le 3114</a>
@@ -118,9 +118,9 @@ export default function ParlerPage() {
         </Bubble>
 
         {messages.length === 0 && (
-          <div className="flex flex-wrap gap-2 pl-1">
+          <div className="grid gap-2.5 sm:justify-start">
             {STARTERS.map((s) => (
-              <button key={s} onClick={() => send(s)} className="text-sm px-3.5 py-2 rounded-full bg-paper border border-line hover:border-sage hover:bg-mist transition-colors">
+              <button key={s} onClick={() => send(s)} className="voile text-lg px-6 min-h-14 text-left hover:bg-paper transition-colors">
                 {s}
               </button>
             ))}
@@ -174,7 +174,7 @@ export default function ParlerPage() {
           e.preventDefault();
           send(input);
         }}
-        className="sticky bottom-0 pb-5 pt-3 bg-gradient-to-t from-sand via-sand to-sand/0"
+        className="sticky bottom-[5.25rem] md:bottom-0 pb-2 md:pb-5 pt-3"
       >
         <div className="flex items-end gap-2 rounded-3xl bg-paper border border-line shadow-sm p-2 focus-within:border-sage">
           <label htmlFor="msg" className="sr-only">Votre message</label>
@@ -219,7 +219,7 @@ function Bubble({ role, children }: { role: "user" | "assistant"; children: Reac
     <div className={`rise flex ${mine ? "justify-end" : "justify-start"}`}>
       <div
         className={`max-w-[85%] rounded-3xl px-5 py-3.5 leading-relaxed text-base ${
-          mine ? "bg-ink text-paper rounded-br-lg" : "bg-paper border border-line rounded-bl-lg"
+          mine ? "bg-sage-deep text-paper rounded-br-lg" : "bg-paper border border-line rounded-bl-lg"
         }`}
       >
         {children}

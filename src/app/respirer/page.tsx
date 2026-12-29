@@ -57,18 +57,18 @@ export default function RespirerPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pt-10">
-      <h1 className="font-serif text-4xl">Respirer</h1>
-      <p className="mt-2 text-ink-soft">Choisissez un exercice. Asseyez-vous confortablement, épaules relâchées.</p>
+      <h1 className="efface font-serif text-4xl">Respirer</h1>
+      <p className="efface mt-2 text-ink-soft">Choisissez un exercice. Asseyez-vous confortablement, épaules relâchées.</p>
 
-      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Exercices">
+      <div className="efface mt-5 flex gap-2 overflow-x-auto -mx-5 px-5 pb-1" role="tablist" aria-label="Exercices">
         {[...BREATHS.map((b) => ({ id: b.id, name: b.name })), { id: "ancrage", name: "Ancrage 5-4-3-2-1" }].map((b) => (
           <button
             key={b.id}
             role="tab"
             aria-selected={mode === b.id}
             onClick={() => setMode(b.id)}
-            className={`px-4 min-h-11 rounded-full text-base border transition-colors ${
-              mode === b.id ? "bg-ink text-paper border-ink" : "bg-paper border-line hover:bg-mist"
+            className={`shrink-0 px-5 min-h-12 rounded-full text-base transition-colors ${
+              mode === b.id ? "bg-sage-deep text-paper font-semibold" : "bg-mist hover:bg-paper"
             }`}
           >
             {b.name}
@@ -94,7 +94,7 @@ function StressScale({ label, value, onChange }: { label: string; value: number 
             role="radio"
             aria-checked={value === v}
             onClick={() => onChange(v)}
-            className={`size-10 rounded-full border text-sm transition-colors ${
+            className={`size-12 rounded-full border text-sm transition-colors ${
               value === v ? "bg-sage-deep text-paper border-sage-deep" : "border-line hover:bg-mist"
             }`}
           >
@@ -144,21 +144,20 @@ function BreathPlayer({ breath }: { breath: Breath }) {
   return (
     <div className="exo">
       <div className="mb-6">
-        <Scene word={finished ? "Terminé" : running ? phase.label.split(" ")[0] : elapsed > 0 ? "En pause" : "Respirez"} high={!running || finished || phase.scale === 1} secs={running && !finished ? phase.secs : 1} />
-        <p className="mt-4 font-serif text-2xl min-h-8 text-center" aria-live="polite">
-          {finished ? "Terminé" : running ? phase.label : elapsed > 0 ? "En pause" : "Prêt·e ?"}
-        </p>
+        <Scene word={finished ? "Terminé" : running ? phase.label.split(" ")[0] : elapsed > 0 ? "En pause" : "Prêt·e ?"} high={phase.scale === 1} on={running && !finished} secs={running && !finished ? phase.secs : 1.6} />
+        <p className="sr-only" aria-live="polite">{finished ? "Terminé" : running ? phase.label : ""}</p>
+        <p className="text-lg min-h-7 text-center" aria-hidden>{running && !finished ? phase.label.split(" ").slice(1).join(" ") : ""}</p>
         <p className="text-base text-ink-soft min-h-6 text-center">
           {running && !finished && `${left} s · ${Math.max(0, Math.ceil((total - elapsed) / 60))} min restante${total - elapsed > 60 ? "s" : ""}`}
         </p>
-        <div className="mt-3 h-1.5 bg-mist overflow-hidden" aria-hidden>
+        <div className="mt-4 h-2 rounded-full bg-mist overflow-hidden mx-auto max-w-72" aria-hidden>
           <div className="h-full bg-sage-deep transition-all" style={{ width: `${Math.min(100, (elapsed / total) * 100)}%` }} />
         </div>
       </div>
-      <div>
-        <h2 className="font-serif text-3xl">{breath.name}</h2>
-        <p className="mt-2 text-ink-soft leading-relaxed">{breath.desc}</p>
-        <p className="mt-1 text-sm text-ink-soft">
+      <div className="exo-texte">
+        <h2 className="efface font-serif text-3xl">{breath.name}</h2>
+        <p className="efface mt-2 text-ink-soft leading-relaxed">{breath.desc}</p>
+        <p className="efface mt-1 text-base text-ink-soft">
           {breath.phases.map((p) => `${p.label.split(" ")[0]} ${p.secs} s`).join(" · ")} — {breath.minutes} min
         </p>
 
@@ -168,14 +167,14 @@ function BreathPlayer({ breath }: { breath: Breath }) {
           </div>
         )}
 
-        <div className="mt-6 flex gap-2">
+        <div className="exo-actions mt-6 flex gap-2">
           {!finished && (
-            <button onClick={(e) => { if (!running) e.currentTarget.closest(".exo")?.scrollIntoView({ block: "start" }); setRunning((r) => !r); }} className="rounded-full bg-sage-deep text-paper px-6 py-3 font-medium hover:bg-ink transition-colors">
+            <button onClick={() => { if (!running) window.scrollTo({ top: 0 }); setRunning((r) => !r); }} className="rounded-full bg-sage-deep text-paper px-8 min-h-14 text-lg font-semibold hover:bg-ink transition-colors">
               {running ? "Pause" : elapsed > 0 ? "Reprendre" : "Commencer"}
             </button>
           )}
           {(elapsed > 0 || finished) && (
-            <button onClick={reset} className="rounded-full border border-line px-5 py-3 hover:bg-mist">
+            <button onClick={reset} className="rounded-full border border-line efface px-5 min-h-14 hover:bg-mist">
               Recommencer
             </button>
           )}

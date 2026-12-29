@@ -11,11 +11,11 @@ export const metadata: Metadata = {
     "Compagnon de bien-être fondé sur l'IA : un espace d'écoute, des exercices de respiration et un journal d'humeur. Ne remplace pas un professionnel de santé.",
   manifest: "/manifest.webmanifest",
   icons: { apple: "/icon-180.png" },
-  appleWebApp: { capable: true, title: "Halte", statusBarStyle: "black" },
+  appleWebApp: { capable: true, title: "Halte", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04211F",
+  themeColor: "#E4D9C6",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -31,20 +31,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Aller au contenu
         </a>
-        <header className="sticky top-0 z-30 backdrop-blur-md bg-sand/75 border-b border-line/70">
-          <div className="mx-auto max-w-5xl px-4 sm:px-5 h-16 flex items-center justify-between gap-1 sm:gap-3">
-            <Link href="/" className="flex items-center gap-2.5 shrink-0">
-              <span className="font-serif text-xl tracking-tight">Halte</span>
-            </Link>
-            <Nav />
-          </div>
+        <div className="mur" aria-hidden>
+          <i className="palme" />
+          <i className="palme l" />
+        </div>
+        <header className="mx-auto w-full max-w-6xl px-5 pt-4 h-[4.5rem] flex items-center justify-between gap-3">
+          <Link href="/" className="efface font-serif text-[1.75rem] sm:text-4xl leading-none">Halte</Link>
+          <Nav />
+          <Link href="/urgence" className="urgence">Urgence : 3114</Link>
         </header>
 
         <main id="contenu" className="flex-1 flex flex-col">
           {children}
         </main>
 
-        <footer className="border-t border-line/70 mt-12">
+        <footer className="efface mt-12 pb-24 md:pb-4">
           <div className="mx-auto max-w-5xl px-5 py-6 text-sm text-ink-soft flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
             <p>
               Halte est une IA, pas un·e psychologue. Elle ne pose pas de diagnostic et ne remplace pas un professionnel de santé.

@@ -1,2 +1,3 @@
-Photo de foret (brume.webp, arbres.webp detoures) : Now UI Kit, Creative Tim, licence MIT.
-Police Anybody : SIL Open Font License.
+Mur en enduit : texture dessinee pour Halte.
+Ombres de palmes : detourees depuis une photo du modele « Now UI Kit React » de Creative Tim, licence MIT.
+Polices Fraunces et Figtree : SIL Open Font License.

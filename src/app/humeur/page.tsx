@@ -8,11 +8,11 @@ type Entry = { id: string; at: string; mood: number; tags: string[]; note: strin
 
 const KEY = "halte:mood:v1";
 const MOODS = [
-  { v: 1, label: "Très bas", color: "#FFB59A" },
-  { v: 2, label: "Bas", color: "#D9957C" },
-  { v: 3, label: "Neutre", color: "#5FA596" },
-  { v: 4, label: "Bien", color: "#9AD9C6" },
-  { v: 5, label: "Très bien", color: "#DDF7EE" },
+  { v: 1, label: "Très bas", color: "#B5532F" },
+  { v: 2, label: "Bas", color: "#CB8A5E" },
+  { v: 3, label: "Neutre", color: "#A79C82" },
+  { v: 4, label: "Bien", color: "#7E9B78" },
+  { v: 5, label: "Très bien", color: "#4D6F5B" },
 ];
 const TAGS = ["Travail", "Sommeil", "Famille", "Amis", "Couple", "Santé", "Argent", "Solitude", "Sport", "Fatigue"];
 
@@ -83,7 +83,7 @@ export default function HumeurPage() {
               role="radio"
               aria-checked={mood === m.v}
               onClick={() => setMood(m.v)}
-              className={`rounded-full border px-5 min-h-14 transition-all ${mood === m.v ? "border-ink bg-ink text-paper" : "border-line hover:bg-mist"}`}
+              className={`rounded-full border px-5 min-h-14 transition-all ${mood === m.v ? "border-ink bg-ink text-paper" : "border-line bg-mist hover:bg-paper"}`}
             >
               <span className="block text-base">{m.label}</span>
             </button>
@@ -99,7 +99,7 @@ export default function HumeurPage() {
                 key={t}
                 aria-pressed={on}
                 onClick={() => setTags(on ? tags.filter((x) => x !== t) : [...tags, t])}
-                className={`text-base px-4 min-h-11 rounded-full border transition-colors ${on ? "bg-ink text-paper border-ink" : "border-line hover:bg-mist"}`}
+                className={`text-base px-4 min-h-11 rounded-full border transition-colors ${on ? "bg-ink text-paper border-ink" : "border-line bg-mist hover:bg-paper"}`}
               >
                 {t}
               </button>
@@ -114,7 +114,7 @@ export default function HumeurPage() {
           onChange={(e) => setNote(e.target.value)}
           rows={2}
           maxLength={1000}
-          className="mt-2 w-full rounded-2xl border border-line bg-sand/40 p-3 outline-none focus:border-sage"
+          className="mt-2 w-full rounded-2xl border border-line bg-paper p-3 outline-none focus:border-sage"
         />
 
         <div className="mt-5 flex items-center gap-3">

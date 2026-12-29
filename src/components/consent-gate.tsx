@@ -19,7 +19,7 @@ export function ConsentGate() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="consent-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-[#4a3518]/60 backdrop-blur-sm"
     >
       <div className="rise max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-lg rounded-3xl bg-paper p-7 shadow-xl border border-line">
         <h2 id="consent-title" className="font-serif text-2xl mb-3">
