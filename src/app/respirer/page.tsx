@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Scene } from "@/components/scene";
 import { sendFeedback } from "@/lib/feedback";
 
 type Phase = { label: string; secs: number; scale: number };
@@ -55,7 +56,7 @@ export default function RespirerPage() {
   const breath = BREATHS.find((b) => b.id === mode);
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-5 pt-10">
+    <div className="mx-auto w-full max-w-6xl px-5 pt-10">
       <h1 className="font-serif text-4xl">Respirer</h1>
       <p className="mt-2 text-ink-soft">Choisissez un exercice. Asseyez-vous confortablement, épaules relâchées.</p>
 
@@ -66,7 +67,7 @@ export default function RespirerPage() {
             role="tab"
             aria-selected={mode === b.id}
             onClick={() => setMode(b.id)}
-            className={`px-4 py-2 rounded-full text-sm border transition-colors ${
+            className={`px-4 min-h-11 rounded-full text-base border transition-colors ${
               mode === b.id ? "bg-ink text-paper border-ink" : "bg-paper border-line hover:bg-mist"
             }`}
           >
@@ -75,7 +76,7 @@ export default function RespirerPage() {
         ))}
       </div>
 
-      <div className="mt-6 rounded-[2rem] bg-paper border border-line p-6 sm:p-10">
+      <div className="mt-6">
         {breath ? <BreathPlayer key={breath.id} breath={breath} /> : <Grounding />}
       </div>
     </div>
@@ -101,7 +102,7 @@ function StressScale({ label, value, onChange }: { label: string; value: number 
           </button>
         ))}
       </div>
-      <p className="text-[11px] text-ink-soft mt-1">1 = détendu·e · 5 = très tendu·e</p>
+      <p className="text-sm text-ink-soft mt-1">1 = détendu·e · 5 = très tendu·e</p>
     </div>
   );
 }
@@ -134,7 +135,6 @@ function BreathPlayer({ breath }: { breath: Breath }) {
   }, [running, finished, breath]);
 
   const phase = breath.phases[phaseIdx];
-  const scale = running && !finished ? phase.scale : 0.7;
 
   function reset() {
     setRunning(false);
@@ -142,7 +142,19 @@ function BreathPlayer({ breath }: { breath: Breath }) {
   }
 
   return (
-    <div className="grid gap-10 sm:grid-cols-[1fr_1.1fr] items-center">
+    <div className="exo">
+      <div className="mb-6">
+        <Scene word={finished ? "Terminé" : running ? phase.label.split(" ")[0] : elapsed > 0 ? "En pause" : "Respirez"} high={!running || finished || phase.scale === 1} secs={running && !finished ? phase.secs : 1} />
+        <p className="mt-4 font-serif text-2xl min-h-8 text-center" aria-live="polite">
+          {finished ? "Terminé" : running ? phase.label : elapsed > 0 ? "En pause" : "Prêt·e ?"}
+        </p>
+        <p className="text-base text-ink-soft min-h-6 text-center">
+          {running && !finished && `${left} s · ${Math.max(0, Math.ceil((total - elapsed) / 60))} min restante${total - elapsed > 60 ? "s" : ""}`}
+        </p>
+        <div className="mt-3 h-1.5 bg-mist overflow-hidden" aria-hidden>
+          <div className="h-full bg-sage-deep transition-all" style={{ width: `${Math.min(100, (elapsed / total) * 100)}%` }} />
+        </div>
+      </div>
       <div>
         <h2 className="font-serif text-3xl">{breath.name}</h2>
         <p className="mt-2 text-ink-soft leading-relaxed">{breath.desc}</p>
@@ -158,7 +170,7 @@ function BreathPlayer({ breath }: { breath: Breath }) {
 
         <div className="mt-6 flex gap-2">
           {!finished && (
-            <button onClick={() => setRunning((r) => !r)} className="rounded-full bg-sage-deep text-paper px-6 py-3 font-medium hover:bg-ink transition-colors">
+            <button onClick={(e) => { if (!running) e.currentTarget.closest(".exo")?.scrollIntoView({ block: "start" }); setRunning((r) => !r); }} className="rounded-full bg-sage-deep text-paper px-6 py-3 font-medium hover:bg-ink transition-colors">
               {running ? "Pause" : elapsed > 0 ? "Reprendre" : "Commencer"}
             </button>
           )}
@@ -198,28 +210,6 @@ function BreathPlayer({ breath }: { breath: Breath }) {
         )}
       </div>
 
-      <div className="flex flex-col items-center justify-center">
-        <div className="relative size-64 sm:size-72 flex items-center justify-center" aria-hidden>
-          <div className="absolute inset-0 rounded-full bg-mist" />
-          <div
-            className="absolute inset-6 rounded-full bg-sage/70"
-            style={{ transform: `scale(${scale})`, transition: `transform ${running ? phase.secs : 0.6}s ease-in-out` }}
-          />
-          <div
-            className="absolute inset-16 rounded-full bg-paper/60"
-            style={{ transform: `scale(${scale})`, transition: `transform ${running ? phase.secs : 0.6}s ease-in-out` }}
-          />
-        </div>
-        <p className="mt-6 font-serif text-2xl h-8" aria-live="polite">
-          {finished ? "Terminé" : running ? phase.label : elapsed > 0 ? "En pause" : "Prêt·e ?"}
-        </p>
-        <p className="text-sm text-ink-soft h-5">
-          {running && !finished && `${left} s · ${Math.max(0, Math.ceil((total - elapsed) / 60))} min restante${total - elapsed > 60 ? "s" : ""}`}
-        </p>
-        <div className="mt-3 h-1 w-48 rounded-full bg-mist overflow-hidden">
-          <div className="h-full bg-sage-deep transition-all" style={{ width: `${Math.min(100, (elapsed / total) * 100)}%` }} />
-        </div>
-      </div>
     </div>
   );
 }

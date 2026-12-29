@@ -15,7 +15,7 @@ export function SessionRating({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="rating-title"
-      className="fixed inset-0 z-40 flex items-end sm:items-center justify-center p-4 bg-ink/25 backdrop-blur-sm"
+      className="fixed inset-0 z-40 flex items-end sm:items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="rise w-full max-w-md rounded-3xl bg-paper p-7 border border-line shadow-xl">
@@ -35,7 +35,7 @@ export function SessionRating({ onClose }: { onClose: () => void }) {
                   role="radio"
                   aria-checked={score === i + 1}
                   onClick={() => setScore(i + 1)}
-                  className={`rounded-2xl border py-3 text-xs transition-colors ${
+                  className={`rounded-2xl border py-3 text-sm transition-colors ${
                     score === i + 1 ? "bg-sage-deep text-paper border-sage-deep" : "border-line hover:bg-mist"
                   }`}
                 >

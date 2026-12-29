@@ -136,7 +136,7 @@ export default function ParlerPage() {
                 <RichText text={text} />
               </Bubble>
               {m.role === "assistant" && !(busy && m.id === messages[messages.length - 1]?.id) && (
-                <div className="flex gap-1 mt-1.5 pl-2 text-xs text-ink-soft">
+                <div className="flex gap-1 mt-1.5 pl-2 text-sm text-ink-soft">
                   {votes[m.id] ? (
                     <span>Merci pour votre retour.</span>
                   ) : (
@@ -203,7 +203,7 @@ export default function ParlerPage() {
             </button>
           )}
         </div>
-        <p className="text-[11px] text-ink-soft mt-2 text-center">
+        <p className="text-sm text-ink-soft mt-2 text-center">
           IA · ne remplace pas un professionnel · <Link href="/urgence" className="underline">besoin d&apos;aide urgente</Link>
         </p>
       </form>
@@ -218,7 +218,7 @@ function Bubble({ role, children }: { role: "user" | "assistant"; children: Reac
   return (
     <div className={`rise flex ${mine ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[85%] rounded-3xl px-5 py-3.5 leading-relaxed text-[15.5px] ${
+        className={`max-w-[85%] rounded-3xl px-5 py-3.5 leading-relaxed text-base ${
           mine ? "bg-ink text-paper rounded-br-lg" : "bg-paper border border-line rounded-bl-lg"
         }`}
       >

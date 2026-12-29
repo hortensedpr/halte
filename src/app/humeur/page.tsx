@@ -8,11 +8,11 @@ type Entry = { id: string; at: string; mood: number; tags: string[]; note: strin
 
 const KEY = "halte:mood:v1";
 const MOODS = [
-  { v: 1, label: "Très bas", color: "#c4876a" },
-  { v: 2, label: "Bas", color: "#d9ae93" },
-  { v: 3, label: "Neutre", color: "#c9c3b6" },
-  { v: 4, label: "Bien", color: "#9db8a5" },
-  { v: 5, label: "Très bien", color: "#4d6f5b" },
+  { v: 1, label: "Très bas", color: "#FFB59A" },
+  { v: 2, label: "Bas", color: "#D9957C" },
+  { v: 3, label: "Neutre", color: "#5FA596" },
+  { v: 4, label: "Bien", color: "#9AD9C6" },
+  { v: 5, label: "Très bien", color: "#DDF7EE" },
 ];
 const TAGS = ["Travail", "Sommeil", "Famille", "Amis", "Couple", "Santé", "Argent", "Solitude", "Sport", "Fatigue"];
 
@@ -74,19 +74,18 @@ export default function HumeurPage() {
       <h1 className="font-serif text-4xl">Humeur</h1>
       <p className="mt-2 text-ink-soft">Dix secondes pour noter comment vous allez. Tout reste sur cet appareil.</p>
 
-      <div className="mt-6 rounded-[2rem] bg-paper border border-line p-6 sm:p-8">
+      <div className="mt-6 border-t border-line pt-6">
         <h2 className="font-serif text-2xl">Comment vous sentez-vous ?</h2>
-        <div className="mt-4 grid grid-cols-5 gap-2" role="radiogroup" aria-label="Humeur">
+        <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Humeur">
           {MOODS.map((m) => (
             <button
               key={m.v}
               role="radio"
               aria-checked={mood === m.v}
               onClick={() => setMood(m.v)}
-              className={`rounded-2xl border py-4 transition-all ${mood === m.v ? "border-ink shadow-sm -translate-y-0.5" : "border-line hover:bg-mist"}`}
+              className={`rounded-full border px-5 min-h-14 transition-all ${mood === m.v ? "border-ink bg-ink text-paper" : "border-line hover:bg-mist"}`}
             >
-              <span className="mx-auto block size-6 rounded-full" style={{ background: m.color }} />
-              <span className="block mt-2 text-xs sm:text-sm">{m.label}</span>
+              <span className="block text-base">{m.label}</span>
             </button>
           ))}
         </div>
@@ -100,7 +99,7 @@ export default function HumeurPage() {
                 key={t}
                 aria-pressed={on}
                 onClick={() => setTags(on ? tags.filter((x) => x !== t) : [...tags, t])}
-                className={`text-sm px-3 py-1.5 rounded-full border transition-colors ${on ? "bg-mist border-sage" : "border-line hover:bg-mist"}`}
+                className={`text-base px-4 min-h-11 rounded-full border transition-colors ${on ? "bg-ink text-paper border-ink" : "border-line hover:bg-mist"}`}
               >
                 {t}
               </button>
@@ -128,7 +127,7 @@ export default function HumeurPage() {
 
       <section className="mt-8">
         <h2 className="font-serif text-2xl">Vos 14 derniers jours</h2>
-        <div className="mt-4 rounded-3xl bg-paper border border-line p-5">
+        <div className="mt-4 pt-5">
           <div className="flex items-end gap-1.5 h-32" role="img" aria-label="Humeur moyenne par jour sur 14 jours">
             {days.map((d) => (
               <div key={d.k} className="flex-1 flex flex-col items-center justify-end h-full gap-1">
@@ -140,7 +139,7 @@ export default function HumeurPage() {
                   }}
                   title={d.avg ? `${d.d.toLocaleDateString("fr-FR")} : ${d.avg.toFixed(1)}/5` : "Pas de note"}
                 />
-                <span className="text-[10px] text-ink-soft">{d.d.toLocaleDateString("fr-FR", { weekday: "narrow" })}</span>
+                <span className="text-sm text-ink-soft">{d.d.toLocaleDateString("fr-FR", { weekday: "narrow" })}</span>
               </div>
             ))}
           </div>
@@ -170,19 +169,19 @@ export default function HumeurPage() {
               Tout effacer
             </button>
           </div>
-          <ul className="mt-3 divide-y divide-line rounded-3xl bg-paper border border-line">
+          <ul className="mt-3 divide-y divide-line border-t border-line">
             {entries.slice(0, 30).map((e) => (
-              <li key={e.id} className="p-4 flex gap-4 items-start">
+              <li key={e.id} className="py-4 flex gap-4 items-start">
                 <span className="mt-1 size-4 rounded-full shrink-0" style={{ background: MOODS[e.mood - 1].color }} />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm">
                     <span className="font-medium">{MOODS[e.mood - 1].label}</span>
                     <span className="text-ink-soft"> · {new Date(e.at).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}</span>
                   </p>
-                  {e.tags.length > 0 && <p className="text-xs text-ink-soft mt-0.5">{e.tags.join(" · ")}</p>}
+                  {e.tags.length > 0 && <p className="text-sm text-ink-soft mt-0.5">{e.tags.join(" · ")}</p>}
                   {e.note && <p className="text-sm mt-1.5 break-words">{e.note}</p>}
                 </div>
-                <button onClick={() => persist(entries.filter((x) => x.id !== e.id))} className="text-xs text-ink-soft hover:text-clay" aria-label="Supprimer cette entrée">
+                <button onClick={() => persist(entries.filter((x) => x.id !== e.id))} className="text-sm text-ink-soft hover:text-clay" aria-label="Supprimer cette entrée">
                   Supprimer
                 </button>
               </li>

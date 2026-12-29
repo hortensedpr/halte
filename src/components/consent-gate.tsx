@@ -19,7 +19,7 @@ export function ConsentGate() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="consent-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-ink/30 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
     >
       <div className="rise max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-lg rounded-3xl bg-paper p-7 shadow-xl border border-line">
         <h2 id="consent-title" className="font-serif text-2xl mb-3">
@@ -36,7 +36,7 @@ export function ConsentGate() {
             <strong className="text-ink">En cas de détresse ou d&apos;idées suicidaires</strong>, appelez le 3114 (gratuit, 24 h/24). Danger immédiat : 15 ou 112.
           </li>
         </ul>
-        <p className="mt-4 text-xs text-ink-soft">
+        <p className="mt-4 text-sm text-ink-soft">
           Pour répondre, vos messages sont transmis à un modèle d&apos;IA (Anthropic, via Vercel AI Gateway), sans votre nom ni vos coordonnées. Service réservé aux personnes de 18 ans et plus.
         </p>
         <button
