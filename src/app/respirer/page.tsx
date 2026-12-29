@@ -58,7 +58,7 @@ export default function RespirerPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pt-10">
       <h1 className="efface font-serif text-4xl">Respirer</h1>
-      <p className="efface mt-2 text-ink-soft">Choisissez un exercice. Asseyez-vous confortablement, épaules relâchées.</p>
+      <p className="efface sous mt-2 text-ink-soft">Choisissez un exercice. Asseyez-vous confortablement, épaules relâchées.</p>
 
       <div className="efface mt-5 flex gap-2 overflow-x-auto -mx-5 px-5 pb-1" role="tablist" aria-label="Exercices">
         {[...BREATHS.map((b) => ({ id: b.id, name: b.name })), { id: "ancrage", name: "Ancrage 5-4-3-2-1" }].map((b) => (
