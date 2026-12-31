@@ -1,0 +1,16 @@
+/* Halte · le mot qui respire : pêche et terre cuite, Newsreader pour les mots, rien d'autre qui bouge. */
+@font-face { font-family: "Newsreader"; src: url(/fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(/fonts/newsreader-italic.woff2) format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+:root { --sand: #F6DECF; --paper: #FFFDF8; --ink: #4F1E0C; --ink-soft: #6E3A24; --sage: #B5603B; --sage-deep: #93401F; --mist: #FBEBDF; --clay: #93401F; --clay-soft: #F3CDB6; --line: #D9A98E; --font-serif: "Newsreader", Georgia, serif; }
+.font-serif { font-family: "Newsreader", Georgia, serif; font-weight: 420; font-variation-settings: normal; letter-spacing: -.025em; }
+.mur { background: var(--sand); } .palme { opacity: .12; filter: sepia(1) saturate(1.6); } .palme.l { opacity: .09; }
+.scene { min-height: 300px; isolation: isolate; }
+.mots { position: absolute; z-index: -1; left: 50%; top: 0; bottom: 0; width: 100vw; margin-left: -50vw; overflow: hidden; pointer-events: none; }
+.exo .mots { width: 100%; left: 0; margin: 0; }
+.mots span { position: absolute; left: 50%; top: 50%; font: italic 400 21px/1 "Newsreader", Georgia, serif; color: #93401F; white-space: nowrap; will-change: transform, opacity; opacity: 0; }
+.scene[data-etat] .scene-mot { transition: none; font-size: clamp(2.6rem, 11vw, 5.6rem); line-height: 1; max-width: 9ch; color: #5C2410; letter-spacing: -.04em; }
+.scene[data-etat="haut"] .scene-mot, .scene[data-etat="bas"] .scene-mot { transform: none; } .scene[data-etat="repos"] .scene-mot { font-size: clamp(2.3rem, 9vw, 4.2rem); }
+.accueil { min-height: calc(100svh - 4.5rem - 76px); padding-bottom: 20px; }
+.accueil .scene { min-height: 360px; }
+@media (min-width: 768px) { .accueil { min-height: calc(100svh - 4.5rem - 40px); } .mots span { font-size: 26px; } }
+@media (max-width: 767px) and (max-height: 720px) { .accueil .scene { min-height: 300px; } }

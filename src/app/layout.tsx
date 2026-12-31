@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import "./globals.css";
+import "./souffle.css";
 import { Nav } from "@/components/nav";
 import { ConsentGate } from "@/components/consent-gate";
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#E4D9C6",
+  themeColor: "#F6DECF",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

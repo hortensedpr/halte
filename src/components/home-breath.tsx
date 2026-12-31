@@ -25,7 +25,7 @@ export function HomeBreath() {
         onClick={() => { setUp(true); setOn(!on); }}
         className="accueil-bouton min-h-16 rounded-full bg-sage-deep text-paper text-lg font-semibold"
       >
-        {on ? "Arrêter" : "Respirer avec la lumière"}
+        {on ? "Arrêter" : "Respirer maintenant"}
       </button>
       <p className="efface mt-3 text-center">
         <Link href="/respirer" className="inline-flex min-h-11 items-center underline underline-offset-4">Choisir un exercice</Link>
