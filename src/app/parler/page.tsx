@@ -174,7 +174,7 @@ export default function ParlerPage() {
           e.preventDefault();
           send(input);
         }}
-        className="sticky bottom-[5.25rem] md:bottom-0 pb-2 md:pb-5 pt-3"
+        className={`${messages.length ? "saisie sticky bottom-[5.25rem] md:bottom-0" : ""} pb-2 md:pb-5 pt-3`}
       >
         <div className="flex items-end gap-2 rounded-3xl bg-paper border border-line shadow-sm p-2 focus-within:border-sage">
           <label htmlFor="msg" className="sr-only">Votre message</label>
