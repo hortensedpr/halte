@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Halte — un endroit où souffler",
   description:
     "Compagnon de bien-être fondé sur l'IA : un espace d'écoute, des exercices de respiration et un journal d'humeur. Ne remplace pas un professionnel de santé.",
+  metadataBase: new URL("https://halte-sandy.vercel.app"),
+  openGraph: { title: "Halte", description: "Un endroit où souffler : respirer, écrire ce qui pèse, noter son humeur.", type: "website", locale: "fr_FR", images: [{ url: "/apercu.jpg", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image" },
   manifest: "/manifest.webmanifest",
   icons: { apple: "/icon-180.png" },
   appleWebApp: { capable: true, title: "Halte", statusBarStyle: "default" },
